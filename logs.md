@@ -4,6 +4,15 @@ Newest entries first. Each entry: date, who, what changed, and what's still open
 
 ---
 
+## 2026-11-28 — Ramsha
+- Added `claude_driver/`: drive the robot from plain-English prompts through the Claude API (tool use, `claude-opus-5-5`). Claude calls tools (`move_straight`, `rotate`, `look`, `distance_at`, ...); the node runs them closed-loop on `/odom` with a lidar stop at 0.22 m. Browser UI on port 8080 with live camera, Claude's trace and a Stop button. Setup and run steps are in `claude_driver/README.md`.
+- Tested on the robot: manual moves land within 5 mm / 0.4°; Claude drove "forward 30 cm, turn around, come back" and ended about 1 cm from the start.
+- Found: `/cmd_vel` is `TwistStamped` on this bringup. rclpy's `MultiThreadedExecutor` dropped most `/odom` messages on the Pi; switched to `SingleThreadedExecutor`.
+- Found: the Pi has a Camera Module 3 (IMX708). ROS's `camera_ros` crashes (isolated IPA module, `ControlInfoMap` FATAL), so the driver uses Ubuntu's libcamera via GStreamer instead.
+- Pi changes: installed `python3-venv` and `python3-pip`; venv at `~/claude_venv`; API key in `~/.anthropic_env` (chmod 600, loaded from `~/.bashrc`).
+- **Open:** the Pi's `~/.bashrc` now has `ROS_DOMAIN_ID=47`, not 30 as in the guide, `Dockerfile` and `compose.yaml`. I didn't change it (it was 47 when I started), but the laptop container won't see the robot until they match. Whoever changed it: please set it back or update every place listed in `CLAUDE.md`.
+- **Open:** "go to the red bag" not yet confirmed end to end; camera field of view (66°) not measured.
+
 ## 2026-10-17 — Tanay
 - Added Option C (macOS laptop + Ubuntu 24.04 VM, VMware Fusion) to `setup-guide.md` section 1, with placeholders and my VM (`cortex`) as the example. Native ROS 2 Jazzy in the VM, no Docker needed.
 
