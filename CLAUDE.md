@@ -6,6 +6,7 @@ Shared repo for getting a TurtleBot3 **Burger** (Raspberry Pi 4 + OpenCR 1.0) ru
 - `setup-guide.md` — the step-by-step setup guide (laptop, Pi, OpenCR firmware, bringup, SLAM/Nav2). Follows the ROBOTIS e-manual Jazzy tab; if they disagree, the e-manual wins.
 - `Dockerfile`, `compose.yaml` — ROS 2 Jazzy + TurtleBot3/Cartographer/Nav2 image for laptops not on Ubuntu 24.04 (guide section 1B). Image `tb3-jazzy`, container `tb3`, host networking.
 - `maps/` — bind-mounted to `/root/maps` in the container. Git-ignored; owned by root because the container creates it.
+- `claude_driver/` — runs on the Pi: Claude-API tool-use node that drives the robot from text prompts, plus a browser UI (port 8080). Python venv at `~/claude_venv`, API key in `~/.anthropic_env` (never commit it). See its README.
 - `logs.md` — running project log. See below.
 
 ## Machines
